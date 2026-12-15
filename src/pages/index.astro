@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { profile, interests, publications, achievements, skills } from '../data/site';
+const root = './';
+const all = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order);
+const featured = all.filter(p=>p.data.featured);
+const more = all.filter(p=>!p.data.featured);
+---
+<Base title="Sakshi Shah | Robotics and ML research portfolio" root={root} active="home">
+<section class="hero"><div class="wrap grid">
+  <div>
+    <p class="cap">// Robotics and AI research</p>
+    <h1>Robots that keep working when <em>things go wrong</em></h1>
+    <p class="muted" style="max-width:520px">{profile.intro}</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">View projects →</a>
+      <a class="btn s" href={root + 'Sakshi_Shah_CV.pdf'}>Download CV</a>
+    </div>
+  </div>
+  <div class="term"><div class="bar"><i style="background:#e5484d"></i><i style="background:#e5a50a"></i><i style="background:#30a46c"></i></div>
+<pre><span class="k">const</span> <span class="v">sakshi</span> = &#123;
+  studies: <span class="s">'M.Sc. Computer Science'</span>,
+  university: <span class="s">'Paderborn University'</span>,
+  focus: [<span class="s">'Robotics'</span>, <span class="s">'Machine learning'</span>],
+  now: <span class="s">'Spiking Neural Networks for UAVs'</span>,
+  winner: <span class="s">'ROBOFEST 4.0 (Swarm Drones)'</span>,
+  status: <span class="s">'Open to research'</span>
+&#125;;</pre></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <p class="cap">// Selected work</p><h2>Projects and research</h2>
+  <div class="grid2">{featured.map(p => <ProjectCard p={p} root={root} />)}</div>
+  <h3 class="muted" style="margin:34px 0 14px;font-size:14px">More robotics projects</h3>
+  <div class="grid2">{more.map(p => <ProjectCard p={p} root={root} />)}</div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <img src={root + 'images/sakshi.jpg'} alt="Portrait of Sakshi Shah" />
+  <div class="rv"><p class="cap">// About</p><h2>Hands-on robotics, now with <em>research depth</em></h2><p class="muted">{profile.about}</p></div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <p class="cap">// Research interests</p><h2>What I work on</h2>
+  <div class="grid4">{interests.map(i => <div class="card rv"><h3>{i.t}</h3><p>{i.d}</p></div>)}</div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+  <p class="cap">// Publications and patents</p><h2>Research outputs</h2>
+  <div class="list">{publications.map(p => <div class="card rv"><div class="meta">{p.kind}</div><h3 style="font-size:16px">{p.link ? <a href={p.link} target="_blank" rel="noopener">{p.title} ↗</a> : p.title}</h3><p>{p.meta}</p></div>)}</div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+  <p class="cap">// Achievements</p><h2>Awards, grants and leadership</h2>
+  <div>{achievements.map(a => <div class="row rv"><div class="y">{a.y}</div><div><b>{a.t}</b><span>{a.d}</span></div></div>)}</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <p class="cap">// Technical skills</p><h2>Tools I use</h2>
+  <div class="skills">{skills.map(s => <div class="card rv"><h3>{s.g}</h3><div class="tags">{s.i.map(t => <span class="tag">{t}</span>)}</div></div>)}</div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <p class="cap">// Contact</p><h2>Let's talk <em>research</em></h2>
+  <p class="muted">Open to research opportunities in robotics and machine learning.</p>
+  <div class="btns"><a class="btn p" href={'mailto:' + profile.email}>Email me</a><a class="btn s" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+</Base>

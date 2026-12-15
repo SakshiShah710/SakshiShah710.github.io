@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+const { title, root = './', active = '' } = Astro.props;
+const nav = [['Home','index.html','home'],['Projects','index.html#projects','projects'],['Research','index.html#research','research'],['Contact','index.html#contact','contact']];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="claude:search" content="Dark, minimal personal portfolio website for a robotics and machine learning student. Shows a landing page with a hero, selected research and robotics projects, publications, achievements, skills and contact, plus an example project page with collapsible sections and photo slots. Resembles a developer portfolio with teal accents.">
+  <meta name="description" content="Sakshi Shah: robotics and machine learning research portfolio." />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href={root + 'favicon.svg'} />
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href={root + 'index.html'}>SS</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+  <nav class="links" id="links">
+    {nav.map(([l,h,k]) => <a href={root + h} class={active===k?'on':''}>{l}</a>)}
+  </nav>
+</div></header>
+<main><slot /></main>
+<footer><div class="wrap">© 2026 Sakshi Shah · Robotics and machine learning</div></footer>
+<script is:inline>
+  document.documentElement.classList.add('js');
+  var b=document.getElementById('burger'),l=document.getElementById('links');
+  b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+</script>
+</body>
+</html>

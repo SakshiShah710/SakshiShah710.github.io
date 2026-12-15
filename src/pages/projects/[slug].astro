@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props; const d = p.data; const root = '../';
+const shots = d.images;
+---
+<Base title={d.title + ' | Sakshi Shah'} root={root} active="projects">
+<section><div class="wrap">
+  <a class="back" href={root + 'index.html#projects'}>← All projects</a>
+  <p class="cap">// {d.kind} · {d.period}</p>
+  <h1 style="font-size:clamp(28px,4.5vw,44px)">{d.title}</h1>
+  <p class="muted" style="max-width:640px">{d.context}. {d.summary}</p>
+  <div class={shots.length ? 'pg' : 'pg one'}>
+    <div>
+      <details open><summary>Overview</summary><div class="in">{d.overview}</div></details>
+      <details open><summary>My contribution</summary><div class="in"><ul>{d.contribution.map(c => <li>{c}</li>)}</ul></div></details>
+      <details open><summary>Technologies</summary><div class="in"><div class="tags" style="margin-top:0">{d.tech.map(t => <span class="tag">{t}</span>)}</div></div></details>
+      {d.results.length > 0 && <details open><summary>Results</summary><div class="in"><ul>{d.results.map(c => <li>{c}</li>)}</ul></div></details>}
+    </div>
+    {shots.length > 0 && <div class="shots">
+      {shots.map((s) => <figure><img src={root + s.src} alt={s.alt} loading="lazy" />{s.caption && <figcaption>{s.caption}</figcaption>}</figure>)}
+    </div>}
+  </div>
+</div></section>
+</Base>

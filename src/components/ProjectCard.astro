@@ -1,0 +1,13 @@
+---
+const { p, root } = Astro.props;
+const d = p.data; const img = d.images[0];
+---
+<a class="card proj rv" href={root + 'projects/' + p.id + '.html'}>
+  {img && <img src={root + img.src} alt={img.alt} loading="lazy" />}
+  <div class="body">
+    <div class="meta">{d.period} · {d.context}</div>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    <div class="tags">{d.tech.slice(0,4).map((t) => <span class="tag">{t}</span>)}</div>
+  </div>
+</a>
